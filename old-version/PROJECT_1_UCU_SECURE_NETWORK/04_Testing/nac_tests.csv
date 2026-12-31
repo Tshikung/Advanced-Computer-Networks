@@ -1,0 +1,8 @@
+device,assigned_zone,vlan,expected,result,reason
+staff-laptop,STAFF,20,STAFF,PASS,802.1X authenticated
+student-phone,STUDENT,30,STUDENT,PASS,802.1X authenticated
+unknown-laptop,GUEST,60,GUEST,PASS,"unknown device: captive portal / registration, no internal access"
+visitor-phone,GUEST,60,GUEST,PASS,"internet only, client isolation, captive portal, time-limited"
+infected-pc,QUARANTINE,99,QUARANTINE,PASS,remediate; restricted access (posture fail)
+netadmin-pc,ADMIN,10,ADMIN,PASS,"privileged access (jump host, MFA)"
+netadmin-no-mfa,QUARANTINE,99,QUARANTINE,PASS,privileged role without MFA denied

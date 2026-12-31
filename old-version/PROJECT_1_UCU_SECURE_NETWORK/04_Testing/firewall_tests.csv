@@ -1,0 +1,10 @@
+src,dst,service,expected,actual,result
+GUEST,SERVERS,https,deny,deny,PASS
+GUEST,ADMIN,rdp,deny,deny,PASS
+STUDENT,SERVERS,ssh,deny,deny,PASS
+STUDENT,RESEARCH,smb,deny,deny,PASS
+STUDENT,MGMT,ssh,deny,deny,PASS
+STAFF,SERVERS,https,allow,allow,PASS
+ADMIN,MGMT,ssh,allow,allow,PASS
+QUARANTINE,SERVERS,https,deny,deny,PASS
+ANY,ANY,telnet,deny,deny,PASS

@@ -1,0 +1,118 @@
+<mxfile host="Electron">
+  <diagram name="Logical Topology" id="d1">
+    <mxGraphModel dx="2129" dy="1500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1060" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c2" parent="1" style="text;html=1;fontSize=16;fontStyle=1;" value="UCU Secure Multi-Campus Network – LOGICAL TOPOLOGY / SECURITY ZONES (Kampala template; Mbale = 10.20.x.x, Gulu = 10.30.x.x)&lt;br&gt;Proposed draft v0.1 – default DENY between zones; permits per file 06" vertex="1">
+          <mxGeometry height="50" width="1600" x="20" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#003366;strokeColor=#b85450;fontStyle=1;" value="CAMPUS NGFW (HA pair)&lt;br&gt;Zone enforcement · NAT · IPS&lt;br&gt;Default: DENY + LOG" vertex="1">
+          <mxGeometry height="120" width="260" x="700" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" parent="1" style="ellipse;shape=cloud;whiteSpace=wrap;html=1;fillColor=#006666;strokeColor=#2D7600;fontSize=13;fontStyle=1;fontColor=#ffffff;" value="INTERNET" vertex="1">
+          <mxGeometry height="90" width="220" x="720" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#336600;strokeColor=#CC0000;dashed=1;fontSize=12;" value="OTHER CAMPUSES&lt;br&gt;via IPsec/GRE tunnels&lt;br&gt;(172.16.x.0/30; OSPF)" vertex="1">
+          <mxGeometry height="90" width="260" x="1180" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#336600;strokeColor=#336600;fontSize=12;" value="REMOTE USERS&lt;br&gt;VPN pool 10.250.0.0/24&lt;br&gt;MFA + posture" vertex="1">
+          <mxGeometry height="90" width="240" x="260" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#003366;strokeColor=#6c8ebf;" value="EDGE ROUTER&lt;br&gt;(IPsec endpoint)" vertex="1">
+          <mxGeometry height="60" width="220" x="720" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" edge="1" parent="1" source="c4" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c7" value="ISP links">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" edge="1" parent="1" source="c5" style="endArrow=none;html=1;strokeColor=#CC0000;strokeWidth=3;dashed=1;fontColor=#CC0000;fontSize=11;" target="c7" value="IPsec tunnels">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" edge="1" parent="1" source="c7" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="10.10.254.0/30 transit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" edge="1" parent="1" source="c6" style="endArrow=none;html=1;strokeColor=#CC0000;strokeWidth=3;dashed=1;fontColor=#CC0000;fontSize=11;" target="c3" value="Remote-access VPN&lt;br&gt;(FW-060..063)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#003366;strokeColor=#9673a6;" value="&lt;b&gt;MGMT&lt;/b&gt; – VLAN 10&lt;br&gt;10.10.10.0/24&lt;br&gt;Jump host, NTP, config backup&lt;br&gt;Access: jump host + MFA only" vertex="1">
+          <mxGeometry height="130" width="260" x="20" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#003366;strokeColor=#9673a6;" value="&lt;b&gt;SECOPS&lt;/b&gt; – VLAN 15&lt;br&gt;10.10.15.0/24&lt;br&gt;SIEM, IDS console, RADIUS admin&lt;br&gt;Receives logs; manages sensors" vertex="1">
+          <mxGeometry height="130" width="260" x="20" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#003366;strokeColor=#d79b00;" value="&lt;b&gt;NAC holding&lt;/b&gt; – VLAN 90 / 91&lt;br&gt;10.10.90.0/24 QUARANTINE&lt;br&gt;10.10.91.0/24 ONBOARD&lt;br&gt;Remediation + registration only" vertex="1">
+          <mxGeometry height="130" width="260" x="20" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#003366;strokeColor=#b85450;" value="&lt;b&gt;GUEST&lt;/b&gt; – VLAN 100&lt;br&gt;10.10.100.0/22&lt;br&gt;Public Wi-Fi · client isolation&lt;br&gt;Internet ONLY (deny RFC1918)" vertex="1">
+          <mxGeometry height="130" width="260" x="20" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#336600;strokeColor=#82b366;" value="&lt;b&gt;ADMIN&lt;/b&gt; – VLAN 20&lt;br&gt;10.10.20.0/24&lt;br&gt;Administrative offices&lt;br&gt;ERP/AD/file allowed" vertex="1">
+          <mxGeometry height="130" width="260" x="1380" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#336600;strokeColor=#2D7600;fontColor=#ffffff;" value="&lt;b&gt;STAFF&lt;/b&gt; – VLAN 30&lt;br&gt;10.10.30.0/24&lt;br&gt;Academic staff&lt;br&gt;LMS/mail/file allowed" vertex="1">
+          <mxGeometry height="130" width="260" x="1380" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#336600;strokeColor=#82b366;" value="&lt;b&gt;RESEARCH&lt;/b&gt; – VLAN 60&lt;br&gt;10.10.60.0/24&lt;br&gt;Research centres&lt;br&gt;Approved research servers only" vertex="1">
+          <mxGeometry height="130" width="260" x="1380" y="630" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=#336600;strokeColor=#82b366;" value="&lt;b&gt;STUDENT&lt;/b&gt; – VLAN 40 LAB 10.10.40.0/24&lt;br&gt;VLAN 50 STUDENT 10.10.50.0/23&lt;br&gt;VLAN 110 ACCOM 10.10.110.0/23&lt;br&gt;LMS/portal + Internet only; no ADMIN/finance" vertex="1">
+          <mxGeometry height="130" width="260" x="1380" y="780" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=420;strokeColor=130;" value="&lt;b&gt;SERVERS&lt;/b&gt; – VLAN 70 · 10.10.70.0/24&lt;br&gt;AD/DNS · ERP/Finance · LMS DB · dept/file servers&lt;br&gt;HIDS agents · allow-list per service group" vertex="1">
+          <mxGeometry x="600" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;align=left;verticalAlign=top;spacingLeft=6;spacingTop=4;fillColor=420;strokeColor=110;" value="&lt;b&gt;DMZ&lt;/b&gt; – VLAN 80 · 10.10.80.0/24&lt;br&gt;Reverse proxy / public portal&lt;br&gt;Inline IPS · DMZ→internal DENY (except app→DB)" vertex="1">
+          <mxGeometry x="720" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" edge="1" parent="1" source="c12" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-001..006">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c13" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-002/003">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="c14" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-040..042">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c15" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-032..034">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c16" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-020/021">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c17" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-022">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c18" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-025/026">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c19" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-023/024/031">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c20" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="server allow-lists">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c21" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="FW-035..037">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#336600;strokeColor=#82b366;" value="CORE-SW1/SW2 (redundant L3 core / L2 trunks, LACP) and access switches with 802.1X, DHCP snooping, DAI, BPDU guard.&lt;br&gt;All zone VLANs trunk to the firewall; no routing between zones outside the firewall." vertex="1">
+          <mxGeometry height="90" width="320" x="330" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#003366;strokeColor=#9673a6;" value="NAC / RADIUS&lt;br&gt;802.1X · MAB · CoA&lt;br&gt;assigns VLAN by role/posture" vertex="1">
+          <mxGeometry height="70" width="200" x="330" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fontSize=11;fillColor=#003366;strokeColor=#9673a6;" value="SIEM (Kampala)&lt;br&gt;logs from all campuses&lt;br&gt;TLS syslog 6514" vertex="1">
+          <mxGeometry height="70" width="200" x="1060" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" edge="1" parent="1" source="c33" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c32" value="RADIUS 1812/1813">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" edge="1" parent="1" source="c32" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;" target="c3" value="trunks">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" edge="1" parent="1" source="c34" style="endArrow=none;html=1;strokeColor=#333333;strokeWidth=2;fontSize=10;dashed=1;" target="c13" value="logs → collectors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

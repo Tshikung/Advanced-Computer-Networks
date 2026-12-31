@@ -1,0 +1,10 @@
+{
+  "attacks_total": 79,
+  "signature_detected": 65,
+  "signature_false_pos": 0,
+  "anomaly_detected": 69,
+  "anomaly_false_pos": 0,
+  "combined_detected": 79,
+  "combined_false_pos": 0,
+  "missed_by_both": {}
+}

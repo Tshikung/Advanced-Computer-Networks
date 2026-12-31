@@ -1,0 +1,5 @@
+type,severity,count,ips_response
+port_scan,P3,30,rate-limit + log + alert
+ssh_bruteforce,P2,24,block IP temporarily + alert SOC
+exfiltration,P1,15,block IP at firewall + quarantine VLAN + page on-call
+malware_c2,P1,10,block IP at firewall + quarantine VLAN + page on-call
